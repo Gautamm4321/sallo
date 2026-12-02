@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aluma Salon | Editorial Scrapbook Menu</title>
+  <meta name="description" content="Aluma Salon luxury scrapbook lookbook menu. Browse authentic grooming treatments and services for men and women.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --ink: #080808;
+      --ivory: #F4F1EA;
+      --sage: #C9D8C5;
+      --mint: #DCE8DF;
+      --sand: #D8C8B5;
+      --nude: #E6D5CA;
+      --blush: #E8D6D1;
+      --olive: #AEB9A5;
+      --champagne: #CBB892;
+      --chrome: #BFC4C7;
+      --bg: #AEB9A5;
+      --fg-rgb: 244, 241, 234;
+      --bgc: #AEB9A5;
+      --pad: clamp(20px, 4vw, 60px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background: var(--bg);
+      color: rgb(var(--fg-rgb));
+      font-family: 'Jost', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      overflow-y: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-serif-title { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Atmosphere Lighting from index.html */
+    #atmo {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      --glow: 191, 196, 199;
+      --ga: 0.08;
+      --va: 0.6;
+      background: 
+        radial-gradient(85% 70% at 58% 40%, rgba(var(--glow), var(--ga)) 0%, rgba(var(--glow), 0) 70%),
+        radial-gradient(150% 125% at 50% 45%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, var(--va)) 100%);
+    }
+
+    .book-viewport {
+      perspective: 2600px;
+      perspective-origin: 50% 50%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .book-container {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      height: min(calc(100dvh - 190px), 660px);
+      min-height: 420px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+   /* Hardcover Spine Depth Shadow - Disabled */
+    .book-container::after {
+      display: none;
+    }
+
+    /* Flip Leaf Definition */
+    .flip-leaf {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1.0);
+      cursor: pointer;
+    }
+
+    .flip-leaf.flipped {
+      transform: rotateY(-180deg);
+    }
+
+    .leaf-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      overflow: hidden;
+      background: var(--ivory);
+      color: var(--ink);
+      box-shadow: none;
+    }
+
+    .leaf-face.front {
+      border-radius: 0 16px 16px 0;
+      border-left: none;
+      transform: rotateY(0deg);
+    }
+
+    .leaf-face.back {
+      border-radius: 16px 0 0 16px;
+      border-right: none;
+      transform: rotateY(180deg);
+    }
+
+    /* Inner Gutter Gradients - Disabled */
+    .inner-gutter-right,
+    .inner-gutter-left {
+      display: none;
+    }
+
+    /* Luxury Editorial Paper Background */
+    .paper-look {
+      background-color: var(--ivory);
+      background-image: 
+        radial-gradient(circle at 85% 15%, rgba(203,184,146,0.16) 0%, transparent 60%),
+        radial-gradient(circle at 10% 90%, rgba(216,200,181,0.2) 0%, transparent 55%),
+        linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(244,241,234,0.95));
+    }
+
+    /* Cover Page Texture */
+    .paper-cover-light {
+      background-color: #ECE7DC;
+      background-image: 
+        radial-gradient(circle at 50% 45%, rgba(203,184,146,0.25) 0%, transparent 70%),
+        radial-gradient(circle at 15% 20%, rgba(191,196,199,0.18) 0%, transparent 40%);
+    }
+
+        /* ===== Cover logo: same as the site header (colour dots + Alta wordmark) ===== */
+    @font-face {
+      font-family: 'Alta';
+      src: url('Alta-Regular.woff2') format('woff2'), url('Alta-Regular.otf') format('opentype');
+      font-weight: 400 600;
+      font-display: swap;
+    }
+    .cover-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6em;
+      font-size: clamp(18px, 2.4vw, 30px);
+      color: #080808;
+    }
+    .cover-logo svg { width: 1.4em; height: auto; flex: none; overflow: visible; }
+    .cover-logo svg circle:nth-child(1) { fill: #039866; } /* top: green */
+    .cover-logo svg circle:nth-child(2) { fill: #311FE5; } /* left: blue */
+    .cover-logo svg circle:nth-child(3) { fill: #C30498; } /* right: magenta */
+    .cover-logo b {
+      font-family: 'Alta', 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 1em;
+      line-height: 1;
+      letter-spacing: .22em;
+      white-space: nowrap;
+    }
+    /* ===== /Cover logo ===== */
+
+    /* Paper curl cue at edge */
+
+    .edge-curl {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, transparent 50%, rgba(203,184,146,0.3) 50%, rgba(0,0,0,0.12) 100%);
+      clip-path: polygon(100% 0, 0 100%, 100% 100%);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    .flip-leaf:hover .edge-curl {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, transparent 50%, #CBB892 50%, rgba(0,0,0,0.22) 100%);
+    }
+
+    /* Custom Minimal Scrollbar for item lists */
+    .page-scroll::-webkit-scrollbar { width: 4px; }
+    .page-scroll::-webkit-scrollbar-thumb { background: rgba(203,184,146,0.4); border-radius: 4px; }
+    .page-scroll::-webkit-scrollbar-track { background: transparent; }
+
+        html { overflow: hidden; height: 100%; }
+    .book-viewport { width: 100%; max-width: 1024px; }
+
+    /* ---- Page content (no scrolling, JS splits content to fit) ---- */
+    .pg { width:100%; height:100%; display:flex; flex-direction:column; padding:20px 22px 14px; color:var(--ink); overflow:hidden; }
+    .pg-head { flex:none; display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1px solid rgba(8,8,8,.1); padding-bottom:8px; margin-bottom:10px; }
+    .pg-tag { font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:#8E7951; }
+    .pg-title { font-family:'Playfair Display',Georgia,serif; font-size:17px; font-weight:600; line-height:1.2; }
+    .pg-num { font:11px monospace; opacity:.4; }
+    .pg-body { flex:1 1 auto; min-height:0; overflow:hidden; }
+    .pg-foot { flex:none; display:flex; justify-content:space-between; border-top:1px solid rgba(8,8,8,.1); padding-top:6px; margin-top:8px; font-size:10px; opacity:.55; }
+    .blk + .blk { margin-top:12px; }
+    .blk h3 { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#8E7951; border-bottom:1px solid rgba(8,8,8,.1); padding-bottom:3px; margin-bottom:5px; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; line-height:1.3; padding:4px 6px; border-radius:4px; cursor:pointer; transition:background .2s; }
+    .row:hover { background:rgba(0,0,0,.05); }
+    .row .nm { font-weight:500; }
+    .row .tg { font-size:9px; padding:1px 5px; border-radius:3px; background:rgba(203,184,146,.28); color:#5e4e31; margin-left:6px; white-space:nowrap; }
+    .row .pr { font-weight:600; white-space:nowrap; }
+    .tbl { width:100%; border-collapse:collapse; font-size:12px; }
+    .tbl th { text-align:left; padding:5px 4px; font-size:10px; color:#5a4e37; border-bottom:1px solid rgba(8,8,8,.15); }
+    .tbl td { padding:6px 4px; border-bottom:1px solid rgba(8,8,8,.05); }
+    .tbl tbody tr { cursor:pointer; }
+    .tbl tbody tr:hover { background:rgba(0,0,0,.05); }
+
+    /* ---- Mobile: one page per screen, swipe + bottom buttons ---- */
+    @media (max-width: 768px) {
+      .book-container { height: calc(100dvh - 205px); max-height: 760px; min-height: 360px; }
+      .book-container::after { display: none; }
+      .flip-leaf { width: 100%; left: 0; right: 0; }
+      .flip-leaf.flipped { transform: rotateY(-100deg); opacity: 0; pointer-events: none; transition: transform .6s ease, opacity .5s ease .1s; }
+      .leaf-face.front { border-radius: 16px; border-left: 0; }
+      .pg { padding: 18px 18px 12px; }
+      .row { font-size: 13px; padding: 5px 6px; }
+      .tbl { font-size: 12.5px; }
+    }
+    
+  </style>
+</head>
+<body class="relative">
+
+  <div id="atmo" aria-hidden="true"></div>
+
+  <!-- FLOATING TOP BAR: Back Link + Gender Toggle Pill + Controls (NO HEADER BAR) -->
+  <div class="fixed top-0 left-0 right-0 z-40 px-4 md:px-8 pt-5 pb-3 flex items-center justify-between pointer-events-none">
+    
+    <!-- Left: Minimal Back to Home link -->
+    <a href="index.html" class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121212]/80 hover:bg-[#1f1f1f] border border-white/10 text-xs md:text-sm text-[#F4F1EA] hover:text-[#CBB892] transition-all backdrop-blur-md shadow-lg group">
+      <svg class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+      </svg>
+      <span class="hidden sm:inline">Back</span>
+    </a>
+
+    <!-- Center: Floating Men / Women Luxury Segment Pill -->
+    <div class="pointer-events-auto bg-[#121212]/85 backdrop-blur-md border border-[#CBB892]/30 p-1 rounded-full flex items-center shadow-2xl">
+      <button 
+        id="btnWomen" 
+        onclick="switchMenu('women')"
+        class="px-4 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all duration-300 flex items-center gap-1.5 bg-[#CBB892] text-[#080808] shadow-sm"
+      >
+        <span>Women<span class="hidden sm:inline">'s Menu</span></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-[#080808]/70"></span>
+      </button>
+      <button 
+        id="btnMen" 
+        onclick="switchMenu('men')"
+        class="px-4 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all duration-300 flex items-center gap-1.5 text-[#F4F1EA]/70 hover:text-white"
+      >
+        <span>Men<span class="hidden sm:inline">'s Menu</span></span>
+      </button>
+    </div>
+
+    <!-- Right: Audio toggle & Quick book -->
+    <div class="pointer-events-auto flex items-center gap-2 md:gap-3">
+      <!-- Sound toggle -->
+      <button 
+        id="soundBtn" 
+        onclick="toggleSound()" 
+        class="w-8 h-8 rounded-full bg-[#121212]/80 hover:bg-[#1f1f1f] border border-white/10 flex items-center justify-center text-[#CBB892] backdrop-blur-md transition shadow"
+        title="Toggle paper flip sound"
+      >
+        <svg id="soundOnIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+        <svg id="soundOffIcon" class="w-3.5 h-3.5 hidden text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path></svg>
+      </button>
+
+      <!-- Book CTA -->
+      <a 
+        href="index.html#book" 
+        class="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#CBB892] text-[#080808] hover:bg-[#DFCEAC] text-xs md:text-sm font-medium transition shadow-md"
+      >
+        <span>Book Now</span>
+      </a>
+    </div>
+
+  </div>
+
+  <main class="flex-1 flex flex-col items-center justify-center p-3 md:p-6 w-full relative z-10 pt-16 md:pt-28">
+    
+    <!-- Flipbook Viewport Container -->
+    <div class="book-viewport w-full max-w-5xl flex items-center justify-center my-auto md:mt-4">
+      
+      <!-- 3D Book Leaves Container -->
+      <div id="book" class="book-container">
+        <!-- Rendered by JS Engine into 3D Flip Leaves -->
+      </div>
+
+    </div>
+
+    <div class="w-full max-w-3xl mt-4 flex items-center justify-between px-3 md:px-6 z-20">
+      
+      <!-- Prev Spread -->
+      <button 
+        id="btnPrev" 
+        onclick="flipPrev()" 
+        class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#121212]/80 hover:bg-[#1c1c1e] border border-white/10 hover:border-[#CBB892]/50 text-xs md:text-sm text-[#F4F1EA] transition backdrop-blur-md disabled:opacity-20 disabled:pointer-events-none group"
+      >
+        <svg class="w-4 h-4 text-[#CBB892] group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        <span class="hidden sm:inline">Previous</span>
+      </button>
+
+      <!-- Spread Scrubbing & Page Dots -->
+      <div class="flex flex-col items-center gap-1">
+        <div class="flex items-center gap-2 text-xs md:text-sm font-semibold text-[#080808]">
+          <span id="idxLabel" class="uppercase tracking-widest text-[#080808]">Spread</span>
+          <span id="pageIndicator" class="tracking-widest text-[#080808]">1 / 7</span>
+        </div>
+        <div id="dotTrack" class="flex items-center gap-1.5">
+          <!-- Spread dots injected here -->
+        </div>
+      </div>
+
+      <!-- Next Spread -->
+      <button 
+        id="btnNext" 
+        onclick="flipNext()" 
+        class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#121212]/80 hover:bg-[#1c1c1e] border border-white/10 hover:border-[#CBB892]/50 text-xs md:text-sm text-[#F4F1EA] transition backdrop-blur-md disabled:opacity-20 disabled:pointer-events-none group"
+      >
+        <span class="hidden sm:inline">Next</span>
+        <svg class="w-4 h-4 text-[#CBB892] group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+
+    </div>
+
+    <p class="text-[11px] text-white/40 mt-2 tracking-widest text-center">
+  <span class="md:hidden">Swipe left / right to turn pages</span>
+  <span class="hidden md:inline">Scroll wheel / arrow keys to turn pages • Click any item to book</span>
+</p>
+
+  </main>
+
+  <div id="quickBookModal" class="fixed inset-0 z-50 bg-[#080808]/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-[#121212] border border-[#CBB892]/40 max-w-sm w-full rounded-2xl p-6 shadow-2xl text-center relative">
+      <button onclick="closeBookModal()" class="absolute top-4 right-4 text-white/40 hover:text-white text-lg">&times;</button>
+      
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-[#CBB892]/10 border border-[#CBB892]/30 flex items-center justify-center text-[#CBB892]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+      </div>
+
+      <p class="text-[10px] tracking-widest uppercase text-[#CBB892] mb-1">Selected Treatment</p>
+      <h3 id="modalServiceTitle" class="text-lg font-medium text-[#F4F1EA] mb-1">Haircut</h3>
+      <p id="modalServicePrice" class="text-xl font-semibold text-[#CBB892] mb-4">₹999</p>
+      <p class="text-xs text-white/60 mb-6">Experience this service at Aluma salon with certified stylists. Continue to appointment booking.</p>
+
+      <div class="flex gap-2.5">
+        <button onclick="closeBookModal()" class="flex-1 py-2 rounded-full border border-white/20 text-xs text-white hover:bg-white/5 transition">Close</button>
+        <a id="modalBookLink" href="index.html#book" class="flex-1 py-2 rounded-full bg-[#CBB892] text-[#080808] font-medium text-xs hover:bg-[#DFCEAC] transition flex items-center justify-center">Proceed to Book</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WOMEN_DATA = [
+      // Spread 1: Cover (Light luxury linen style)
+      {
+        type: 'cover',
+        tag: "WOMEN'S GROOMING",
+        title: "ALUMA",
+        subtitle: "One membership for hair and beauty",
+        footer: "WWW.ALUMA.SALON"
+      },
+      // Spread 2: Hair Cut, Wash & Style + Threading
+      {
+        category: "Hair Cut, Wash & Style",
+        tag: "PRECISION & FINISH",
+        columns: [
+          {
+            title: "Haircuts & Styling",
+            items: [
+              { name: "Kids Haircut", price: 499, tag: "Gentle" },
+              { name: "Basic Hair Cut (U, V & Straight)", price: 699, tag: "Classic" },
+              { name: "Advance Hair Cut", price: 999, tag: "Signature" },
+              { name: "Hair Wash Regular", price: 499 },
+              { name: "Hair Wash (Sulphate Free)", price: 2799, tag: "Care" },
+              { name: "Hair Wash (Dandruff Wash)", price: 999 },
+              { name: "Blow Dry (Straight)", price: 399 },
+              { name: "Blow Dry (Out Curls & In Curls)", price: 799 },
+              { name: "Hair Wash & Blow Dry", price: 599 },
+              { name: "Ironing", price: 999 },
+              { name: "Ironing Curls", price: 1299 },
+              { name: "Hair Do", price: 21599, tag: "Artisan" }
+            ]
+          },
+          {
+            title: "Threading Essentials",
+            items: [
+              { name: "Upper Lip", price: 49 },
+              { name: "Chin", price: 49 },
+              { name: "Eyebrows", price: 59, tag: "Quick" },
+              { name: "Side Locks", price: 89 },
+              { name: "Forehead", price: 89 },
+              { name: "Full Face", price: 299, tag: "Popular" },
+              { name: "Lower Lip", price: 49 },
+              { name: "Neck", price: 99 }
+            ]
+          }
+        ]
+      },
+      // Spread 3: Rica Waxing
+      {
+        category: "Rica Waxing",
+        tag: "GENTLE DERMA CARE",
+        columns: [
+          {
+            title: "Waxing (Part 1)",
+            items: [
+              { name: "Lower Lip Wax Rica", price: 149 },
+              { name: "Upper Lip Wax Rica", price: 149 },
+              { name: "Blouse Line Wax Rica", price: 299 },
+              { name: "Buttock Crack Wax Rica", price: 399 },
+              { name: "Front Wax Rica", price: 599 },
+              { name: "Neck Wax Rica", price: 599 },
+              { name: "Full Wax (Full Arms, Legs, Underarms)", price: 1699, tag: "Value" },
+              { name: "Full Body Wax Rica", price: 3499, tag: "Complete" }
+            ]
+          },
+          {
+            title: "Waxing (Part 2)",
+            items: [
+              { name: "Bikini Wax Rica", price: 2599, tag: "Hygiene" },
+              { name: "Bikini Line Wax Rica", price: 1399 },
+              { name: "Front Bikini Area Wax Rica", price: 1399 },
+              { name: "Full Arms Wax Rica", price: 2699 },
+              { name: "Half Arm Wax Rica", price: 499 },
+              { name: "Full Legs Wax Rica", price: 999 },
+              { name: "Half Leg Wax Rica", price: 599 },
+              { name: "Back Wax Rica", price: 1499 },
+              { name: "Rica Stomach Wax", price: 599 },
+              { name: "Under Arms Wax Rica", price: 299 },
+              { name: "Face Wax Rica", price: 399 }
+            ]
+          }
+        ]
+      },
+      // Spread 4: Face Clean Up & Facials + Body De-Tan
+      {
+        category: "Face Care & De-Tan Therapy",
+        tag: "RADIANCE & DETOX",
+        columns: [
+          {
+            title: "Facials & Clean Up",
+            items: [
+              { name: "Basic Clean Up", price: 999 },
+              { name: "Premium Clean Up", price: 1499 },
+              { name: "Face D-Tan", price: 599 },
+              { name: "Neck D-Tan", price: 599 },
+              { name: "Routine Care Facial", price: 1899 },
+              { name: "Instant Glow Facial", price: 3199, tag: "Radiant" },
+              { name: "Purifying Facial", price: 3199 },
+              { name: "Glass Skin Luxury Facial", price: 5299, tag: "Signature" },
+              { name: "Vitamin C Facial", price: 5299 },
+              { name: "Hydra Facial", price: 6999, tag: "Clinical" },
+              { name: "Anti Acne Facial", price: 5299 },
+              { name: "Anti Ageing Facial", price: 5299 }
+            ]
+          },
+          {
+            title: "Full Body De-Tan",
+            items: [
+              { name: "Face Detan", price: 499 },
+              { name: "Neck Detan", price: 499 },
+              { name: "Underarms Detan", price: 249 },
+              { name: "Detan Lower / Upper Back / Midriff", price: 499 },
+              { name: "Detan Full Back", price: 799 },
+              { name: "Detan Feet", price: 699 },
+              { name: "Detan Half Arms", price: 699 },
+              { name: "Detan Full Arms", price: 1299 },
+              { name: "Detan Half Legs", price: 799 },
+              { name: "Detan Full Legs", price: 1299 },
+              { name: "Detan Full Body", price: 4999, tag: "All-Over" }
+            ]
+          }
+        ]
+      },
+      // Spread 5: Hair Colour & Nail Bar + Manicure & Pedicure
+      {
+        category: "Hair Colour & Nail Rituals",
+        tag: "PIGMENT & POLISH",
+        columns: [
+          {
+            title: "Hair Colour & Nail Bar",
+            items: [
+              { name: "Global Hair Colour (Ammonia Based)", price: 3999 },
+              { name: "Global Hair Colour (Ammonia Free)", price: 4999, tag: "Gentle" },
+              { name: "Root Touch Up (Ammonia Based)", price: 1299 },
+              { name: "Root Touch Up (Ammonia Free)", price: 1499 },
+              { name: "Highlights (Per Streak)", price: 449 },
+              { name: "Highlights Pre-Lightning (Streak)", price: 599 },
+              { name: "Crazy Colour (Streak)", price: 799 },
+              { name: "Balayage", price: 5999, tag: "Artisan" },
+              { name: "Ombre", price: 5999 },
+              { name: "Nailcut & Filing", price: 299 },
+              { name: "Nail Paint", price: 299 }
+            ]
+          },
+          {
+            title: "Manicure & Pedicure",
+            items: [
+              { name: "Nail Cut & File", price: 200 },
+              { name: "Signature Manicure", price: 599 },
+              { name: "Premium Manicure", price: 899 },
+              { name: "Anti Tan Manicure", price: 999 },
+              { name: "Luxury Bombini Manicure", price: 1399, tag: "Deluxe" },
+              { name: "Lotus Crystal Manicure", price: 2499, tag: "Pure Luxury" },
+              { name: "Signature Pedicure", price: 799 },
+              { name: "Premium Pedicure", price: 1199 },
+              { name: "Anti Tan Pedicure", price: 1399 },
+              { name: "Luxury Bombini Pedicure", price: 1799 },
+              { name: "Lotus Crystal Pedicure", price: 2899, tag: "Signature" }
+            ]
+          }
+        ]
+      },
+      // Spread 6: Hair Treatments Table + Massage & Spa
+      {
+        category: "Treatments, Massage & Spa",
+        tag: "RESTORATION & RELAXATION",
+        type: 'mixed_table',
+        table: {
+          title: "Hair Transformation Treatments",
+          headers: ["Treatment", "Shoulder", "Below Sh.", "Waist"],
+          rows: [
+            { name: "Smoothening", p1: 4999, p2: 5899, p3: 6599 },
+            { name: "Keratin", p1: 5399, p2: 6499, p3: 6999 },
+            { name: "Botox", p1: 5899, p2: 6799, p3: 7299 },
+            { name: "Nanoplastia", p1: 5999, p2: 6999, p3: 7899 },
+            { name: "Anti Dandruff Treatment", p1: 1799, p2: 2299, p3: 2499 },
+            { name: "Anti Hairfall Treatment", p1: 1799, p2: 2299, p3: 2499 },
+            { name: "Frizz Control Treatment", p1: 1799, p2: 2299, p3: 2499 },
+            { name: "Perming", p1: 3999, p2: 4799, p3: 5499 }
+          ]
+        },
+        items: [
+          { name: "Hair Spa (Basic)", price: 1800 },
+          { name: "Hair Spa (Advance)", price: 2500, tag: "Deep Moisture" },
+          { name: "Hair Spa (Moroccan)", price: 3000, tag: "Pure Argan" },
+          { name: "Head Massage (20 Min + Wash)", price: 600, tag: "Favorite" },
+          { name: "Neck & Back Massage (20 Min)", price: 1000 },
+          { name: "Foot Massage (15 Min)", price: 700 }
+        ]
+      },
+      // Spread 7: Nails, Extensions, Bridal & Wigs
+      {
+        category: "Nails, Bridal, Makeup & Extensions",
+        tag: "OCCASION & ELEVATION",
+        columns: [
+          {
+            title: "Nail Extensions & Art",
+            items: [
+              { name: "Acrylic Extension", price: 1600 },
+              { name: "Acrylic with Gel Polish", price: 2400 },
+              { name: "Acrylic with Glitter Gel", price: 2500 },
+              { name: "Acrylic with French Gel", price: 2500 },
+              { name: "Gel Extension", price: 1800 },
+              { name: "Gel Extension with Gel Polish", price: 2400 },
+              { name: "Gel Extension with Chrome Gel", price: 2800 },
+              { name: "Gel Extension Removal", price: 700 },
+              { name: "Soft Gel Extensions", price: 2400 }
+            ]
+          },
+          {
+            title: "Bridal, Makeup & Hair Wigs",
+            items: [
+              { name: "Saree Draping", price: 700 },
+              { name: "Eye Makeup", price: 900 },
+              { name: "Party Makeup", price: 3000 },
+              { name: "Engagement Makeup", price: 6000 },
+              { name: "Bridal Makeup", price: 8000, tag: "Signature" },
+              { name: "I-Tip / U-Tip / Nano Tip (Per Tip)", price: 499 },
+              { name: "Hair Topper", price: "5,000 - 30,000" },
+              { name: "Volumizer & Clip-In", price: "12,000 - 30,000" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const MEN_DATA = [
+      // Spread 1: Cover (Light luxury linen style)
+      {
+        type: 'cover',
+        tag: "MEN'S GROOMING",
+        title: "ALUMA",
+        subtitle: "One membership for hair and beauty",
+        footer: "WWW.ALUMA.SALON"
+      },
+      // Spread 2: Hair Cut, Wash & Style + Face Care
+      {
+        category: "Hair Cut, Shave & Face Care",
+        tag: "PRECISION BARBERING",
+        columns: [
+          {
+            title: "Hair Cut & Shave",
+            items: [
+              { name: "Hair Cut", price: 449, tag: "Signature" },
+              { name: "Kids Hair Cut", price: 299 },
+              { name: "Hair Styling", price: 199 },
+              { name: "Beard Styling", price: 249, tag: "Popular" },
+              { name: "Shave", price: 249 },
+              { name: "Beard Colour", price: 299 },
+              { name: "Hair Wash & Blow Dry", price: 299 },
+              { name: "Hair Wash (Dandruff)", price: 999 },
+              { name: "Head Shave", price: 449 }
+            ]
+          },
+          {
+            title: "Face Care & Clean Up",
+            items: [
+              { name: "Basic Clean Up", price: 999 },
+              { name: "Premium Clean Up", price: 1499 },
+              { name: "Face D-Tan", price: 599 },
+              { name: "Neck D-Tan", price: 599 },
+              { name: "Routine Care Facial", price: 1899 },
+              { name: "Instant Glow Facial", price: 3299 },
+              { name: "Glass Skin Luxury Facial", price: 5299, tag: "Signature" },
+              { name: "Hydra Facial", price: 6999, tag: "High-Tech" },
+              { name: "Anti Acne Facial", price: 5299 },
+              { name: "Anti Ageing Facial", price: 5299 }
+            ]
+          }
+        ]
+      },
+      // Spread 3: Hair Colour & Targeted De-Tan
+      {
+        category: "Colour & De-Tan Therapy",
+        tag: "TONE & REJUVENATE",
+        columns: [
+          {
+            title: "Hair Colour",
+            items: [
+              { name: "Ammonia Free Hair Colour", price: 1399, tag: "Natural" },
+              { name: "Ammonia Based Hair Colour", price: 1199 },
+              { name: "Cap Highlights", price: 3799 },
+              { name: "Hair Colour Highlights", price: 2999 }
+            ]
+          },
+          {
+            title: "Targeted De-Tan",
+            items: [
+              { name: "Face Detan", price: 599 },
+              { name: "Neck Detan", price: 599 },
+              { name: "Underarms Detan", price: 299 },
+              { name: "Detan Lower / Upper Back / Midriff", price: 499 },
+              { name: "Detan Full Back", price: 899 },
+              { name: "Detan Feet", price: 899 },
+              { name: "Detan Half Arms / Legs", price: 799 },
+              { name: "Detan Full Arms / Legs", price: 1299 },
+              { name: "Detan Full Body", price: 4999, tag: "Complete" }
+            ]
+          }
+        ]
+      },
+      // Spread 4: Massage, Head Spa & Mani-Pedi
+      {
+        category: "Massage, Spa & Grooming",
+        tag: "THERAPEUTIC RECOVERY",
+        columns: [
+          {
+            title: "Massage & Head Spa",
+            items: [
+              { name: "Hair Spa (Basic)", price: 1299 },
+              { name: "Hair Spa (Advance)", price: 1899 },
+              { name: "Hair Spa (Moroccan)", price: 2299, tag: "Argan Oil" },
+              { name: "Advance Scalp Anti Dandruff", price: 1899 },
+              { name: "Advance Scalp Anti Hairfall", price: 1899 },
+              { name: "Advance Scalp Purifying", price: 1899 },
+              { name: "Advance Scalp Hair Thinning", price: 1999 },
+              { name: "Head Massage (20 Min + Wash)", price: 599, tag: "Classic" },
+              { name: "Neck & Back Massage (20 Min)", price: 999 },
+              { name: "Face Massage (15 Min)", price: 499 },
+              { name: "Foot Massage (15 Min)", price: 799 }
+            ]
+          },
+          {
+            title: "Manicure & Pedicure",
+            items: [
+              { name: "Nail Cut & File", price: 199 },
+              { name: "Signature Manicure", price: 599 },
+              { name: "Premium Manicure", price: 999 },
+              { name: "Anti Tan Manicure", price: 1199 },
+              { name: "Lotus Crystal Manicure", price: 2599 },
+              { name: "Signature Pedicure", price: 799 },
+              { name: "Premium Pedicure", price: 1299 },
+              { name: "Anti Tan Pedicure", price: 1499 },
+              { name: "Lotus Crystal Pedicure", price: 2999 }
+            ]
+          }
+        ]
+      },
+      // Spread 5: Hair Treatments, Waxing & Hair Patches
+      {
+        category: "Treatments, Waxing & Hair Patch",
+        tag: "CONFIDENCE & ELEVATION",
+        columns: [
+          {
+            title: "Hair Treatments & Waxing",
+            items: [
+              { name: "Botox Treatment", price: 3999 },
+              { name: "Keratin Treatment", price: 3499, tag: "Frizz-Free" },
+              { name: "Smoothening", price: 3499 },
+              { name: "Nanoplastia", price: 4999 },
+              { name: "Perming", price: 4500 },
+              { name: "Ears Waxing / Threading", price: 150 },
+              { name: "Nose Waxing", price: 200 },
+              { name: "Forehead / Cheeks", price: 200 },
+              { name: "Underarms Waxing", price: 300 },
+              { name: "Full Face Grooming", price: 700 },
+              { name: "Full Arms", price: 800 },
+              { name: "Full Legs / Back / Front", price: 1000 }
+            ]
+          },
+          {
+            title: "Hair Patches & Wigs",
+            items: [
+              { name: "Front Line Hair Patch", price: "7,500 - 12,000" },
+              { name: "Entry Level Hair Patch", price: "10,000 - 20,000" },
+              { name: "Semi-Premium Hair Patch", price: "20,000 - 30,000" },
+              { name: "Premium Hair Patch", price: "30,000 - 40,000" },
+              { name: "Ultra Premium Imported Patch", price: "40,000 - 50,000", tag: "Undetectable" },
+              { name: "Full Hair Wig", price: "25,000 - 50,000" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let audioContext = null;
+    let soundEnabled = true;
+
+    function getAudioCtx() {
+      if (!audioContext) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) audioContext = new AudioCtx();
+      }
+      if (audioContext && audioContext.state === 'suspended') {
+        audioContext.resume();
+      }
+      return audioContext;
+    }
+
+    function playPageTurnAudio() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        // White noise friction burst for crisp paper sound
+        const duration = 0.16;
+        const buffer = ctx.createBuffer(1, ctx.sampleRate * duration, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (data.length * 0.45));
+        }
+
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+
+        // Bandpass filter to match tactile linen page friction
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1250, now);
+        filter.frequency.exponentialRampToValueAtTime(320, now + duration);
+        filter.Q.setValueAtTime(2.2, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.005, now);
+        gain.gain.linearRampToValueAtTime(0.28, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        source.start(now);
+        source.stop(now + duration);
+      } catch (e) {
+        // audio gracefully falls back if prevented
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+    }
+    
+let activeCatalog = 'women';
+    let currentSpread = 0;
+    let PAGES = [];
+    let totalLeaves = 0;
+    let maxIdx = 0;
+    let isMobile = false;
+    let lastSize = '';
+    const mqMobile = window.matchMedia('(max-width: 768px)');
+    const esc = s => String(s).replace(/"/g, '&quot;');
+
+    function getCatalogData() {
+      return activeCatalog === 'women' ? WOMEN_DATA : MEN_DATA;
+    }
+
+    /* ---------- HTML builders ---------- */
+    function itemHTML(it) {
+      const p = `₹${it.price}`;
+      return `<div class="row" data-name="${esc(it.name)}" data-price="${p}"><span class="nm">${it.name}${it.tag ? `<span class="tg">${it.tag}</span>` : ''}</span><span class="pr">${p}</span></div>`;
+    }
+    function listShell(title) {
+      return `<div class="blk"><h3>${title}</h3><div class="rows"></div></div>`;
+    }
+    function listHTML(b) {
+      return `<div class="blk"><h3>${b.title}</h3><div class="rows">${b.items.map(itemHTML).join('')}</div></div>`;
+    }
+    function tableHTML(t) {
+      return `<div class="blk"><h3>${t.title}</h3>
+        <table class="tbl">
+          <thead><tr>${t.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${t.rows.map(r => `<tr data-name="${esc(r.name)}" data-price="From ₹${r.p1}"><td style="font-weight:500">${r.name}</td><td>₹${r.p1}</td><td>₹${r.p2}</td><td style="font-weight:600">₹${r.p3}</td></tr>`).join('')}</tbody>
+        </table></div>`;
+    }
+    function shellHTML(meta, inner, n) {
+      return `<div class="pg paper-look">
+        <div class="pg-head">
+          <div><div class="pg-tag">${meta.tag}</div><div class="pg-title">${meta.category}</div></div>
+          <span class="pg-num">${n || ''}</span>
+        </div>
+        <div class="pg-body">${inner}</div>
+        <div class="pg-foot"><span>Verified Stylists &amp; Barbers • Bengaluru</span><span style="letter-spacing:.14em;color:#8E7951">ALUMA SALON</span></div>
+      </div>`;
+    }
+    function coverHTML(c) {
+      return `
+        <div class="w-full h-full paper-cover-light flex flex-col justify-between p-8 md:p-12 text-center relative border border-[#CBB892]/40">
+          <div class="pt-6"><span class="inline-block text-[11px] uppercase tracking-[0.28em] px-4 py-1 rounded-full border border-[#CBB892]/50 text-[#8E7951] bg-[#F4F1EA]/80 font-medium">${c.tag}</span></div>
+          <div class="my-auto py-4">
+                    <h1 class="cover-logo mb-4" aria-label="Aluma Salon">
+              <svg viewBox="0 0 116 96" aria-hidden="true"><circle cx="58" cy="25" r="23"></circle><circle cx="25" cy="71" r="23"></circle><circle cx="91" cy="71" r="23"></circle></svg>
+              <b>ALUMA.SALON</b>
+            </h1>
+            
+            <p class="text-xs uppercase tracking-[0.24em] text-[#080808]/75 font-light">${c.subtitle}</p>
+          </div>
+          <div class="pb-4">
+            <p class="text-[9px] tracking-[0.2em] text-[#080808]/40 uppercase">${c.footer}</p>
+          </div>
+          <div class="edge-curl"></div>
+        </div>`;
+    }
+    function faceHTML(page, idx) {
+      if (!page) {
+        return `<div class="w-full h-full paper-look flex items-center justify-center text-[#080808]/25 font-light tracking-widest text-xs uppercase">Aluma Salon • Bengaluru</div>`;
+      }
+      if (page.cover) return coverHTML(page.cover);
+      const inner = page.blocks.map(b => b.kind === 'table' ? tableHTML(b.table) : listHTML(b)).join('');
+      return shellHTML(page.meta, inner, idx);
+    }
+
+    /* ---------- Splits content into pages that fit the real page size ---------- */
+    function paginate(data, w, h) {
+      const probe = document.createElement('div');
+      probe.style.cssText = `position:fixed;left:-9999px;top:0;width:${w}px;height:${h}px;visibility:hidden;pointer-events:none;`;
+      document.body.appendChild(probe);
+      const out = [];
+      let cur = null, body = null;
+      const open = meta => {
+        probe.innerHTML = shellHTML(meta, '', '');
+        body = probe.querySelector('.pg-body');
+        cur = { meta, blocks: [] };
+        out.push(cur);
+      };
+      const fits = () => body.scrollHeight <= body.clientHeight + 1;
+
+      data.forEach(sp => {
+        if (sp.type === 'cover') { out.push({ cover: sp }); return; }
+        const meta = { category: sp.category, tag: sp.tag };
+        const blocks = [];
+        (sp.columns || []).forEach(c => blocks.push({ kind: 'list', title: c.title, items: c.items }));
+        if (sp.table) blocks.push({ kind: 'table', table: sp.table });
+        if (sp.table && sp.items) blocks.push({ kind: 'list', title: 'Signature Spa & Massages', items: sp.items });
+
+        open(meta);
+        blocks.forEach(b => {
+          if (b.kind === 'table') {
+            body.insertAdjacentHTML('beforeend', tableHTML(b.table));
+            if (!fits() && cur.blocks.length) {
+              open(meta);
+              body.insertAdjacentHTML('beforeend', tableHTML(b.table));
+            }
+            cur.blocks.push(b);
+            return;
+          }
+          let title = b.title;
+          const items = b.items.slice();
+          while (items.length) {
+            body.insertAdjacentHTML('beforeend', listShell(title));
+            const rows = body.lastElementChild.querySelector('.rows');
+            const taken = [];
+            while (items.length) {
+              rows.insertAdjacentHTML('beforeend', itemHTML(items[0]));
+              if (!fits()) { rows.lastElementChild.remove(); break; }
+              taken.push(items.shift());
+            }
+            if (!taken.length && !cur.blocks.length) taken.push(items.shift());
+            if (taken.length) cur.blocks.push({ kind: 'list', title, items: taken });
+            if (items.length) {
+              open(meta);
+              title = taken.length ? b.title + ' (cont.)' : b.title;
+            }
+          }
+        });
+      });
+      probe.remove();
+      return out;
+    }
+
+    /* ---------- Book engine ---------- */
+    function buildFlipbook() {
+      const bookEl = document.getElementById('book');
+      isMobile = mqMobile.matches;
+      bookEl.innerHTML = '';
+      const w = bookEl.clientWidth, h = bookEl.clientHeight;
+      lastSize = w + 'x' + h + (isMobile ? 'm' : 'd');
+
+      PAGES = paginate(getCatalogData(), isMobile ? w : w / 2, h);
+      const per = isMobile ? 1 : 2;
+      totalLeaves = Math.ceil(PAGES.length / per);
+      maxIdx = isMobile ? totalLeaves - 1 : totalLeaves;
+      currentSpread = Math.max(0, Math.min(currentSpread, maxIdx));
+
+      for (let k = 0; k < totalLeaves; k++) {
+        const fi = k * per;
+        const leaf = document.createElement('div');
+        leaf.className = 'flip-leaf';
+        leaf.id = `leaf-${k}`;
+        leaf.innerHTML = `
+          <div class="leaf-face front">${faceHTML(PAGES[fi], fi)}<div class="inner-gutter-right"></div></div>
+          <div class="leaf-face back">${isMobile ? '' : faceHTML(PAGES[fi + 1] || null, fi + 1)}<div class="inner-gutter-left"></div></div>`;
+        bookEl.appendChild(leaf);
+      }
+      renderNavigationTrack();
+      updateSpreadState();
+    }
+
+    function updateSpreadState() {
+      for (let i = 0; i < totalLeaves; i++) {
+        const leaf = document.getElementById(`leaf-${i}`);
+        if (!leaf) continue;
+        if (i < currentSpread) { leaf.classList.add('flipped'); leaf.style.zIndex = 10 + i; }
+        else { leaf.classList.remove('flipped'); leaf.style.zIndex = (totalLeaves - i) * 4; }
+      }
+      document.getElementById('btnPrev').disabled = currentSpread === 0;
+      document.getElementById('btnNext').disabled = currentSpread >= maxIdx;
+      document.getElementById('pageIndicator').textContent = `${currentSpread + 1} / ${maxIdx + 1}`;
+      document.getElementById('idxLabel').textContent = isMobile ? 'Page' : 'Spread';
+      updateNavigationDots();
+    }
+
+    function flipNext() {
+      if (currentSpread < maxIdx) { currentSpread++; playPageTurnAudio(); updateSpreadState(); }
+    }
+    function flipPrev() {
+      if (currentSpread > 0) { currentSpread--; playPageTurnAudio(); updateSpreadState(); }
+    }
+    function jumpToSpread(i) {
+      if (i >= 0 && i <= maxIdx && i !== currentSpread) { currentSpread = i; playPageTurnAudio(); updateSpreadState(); }
+    }
+
+    function renderNavigationTrack() {
+      const track = document.getElementById('dotTrack');
+      track.innerHTML = '';
+      for (let i = 0; i <= maxIdx; i++) {
+        const dot = document.createElement('button');
+        dot.title = `Go to ${i + 1}`;
+        dot.onclick = () => jumpToSpread(i);
+        track.appendChild(dot);
+      }
+      updateNavigationDots();
+    }
+    function updateNavigationDots() {
+      const dots = document.getElementById('dotTrack').children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = `h-2 rounded-full transition-all ${i === currentSpread ? 'bg-[#080808] w-5' : 'bg-[#080808]/25 hover:bg-[#080808]/50 w-2'}`;
+      }
+    }
+
+    /* ---------- Men / Women switch ---------- */
+    function switchMenu(gender) {
+      if (activeCatalog === gender) return;
+      activeCatalog = gender;
+      currentSpread = 0;
+
+      const btnW = document.getElementById('btnWomen');
+      const btnM = document.getElementById('btnMen');
+      const on = 'px-4 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all duration-300 flex items-center gap-1.5 bg-[#CBB892] text-[#080808] shadow-sm';
+      const off = 'px-4 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all duration-300 flex items-center gap-1.5 text-[#F4F1EA]/70 hover:text-white';
+      btnW.className = gender === 'women' ? on : off;
+      btnM.className = gender === 'men' ? on : off;
+
+      playPageTurnAudio();
+      buildFlipbook();
+    }
+
+    /* ---------- Wheel, touch, keyboard, click ---------- */
+    let wheelCooldown = false;
+    const modalOpen = () => !document.getElementById('quickBookModal').classList.contains('hidden');
+
+    window.addEventListener('wheel', (e) => {
+      if (wheelCooldown || modalOpen()) return;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (delta > 35) { flipNext(); wheelCooldown = true; setTimeout(() => { wheelCooldown = false; }, 420); }
+      else if (delta < -35) { flipPrev(); wheelCooldown = true; setTimeout(() => { wheelCooldown = false; }, 420); }
+    }, { passive: true });
+
+    let touchStartX = 0, touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    window.addEventListener('touchend', (e) => {
+      if (modalOpen()) return;
+      const diffX = touchStartX - e.changedTouches[0].screenX;
+      const diffY = touchStartY - e.changedTouches[0].screenY;
+      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+        if (diffX > 0) flipNext(); else flipPrev();
+      }
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeBookModal(); return; }
+      if (modalOpen()) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') flipNext();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') flipPrev();
+    });
+
+    document.getElementById('book').addEventListener('click', (e) => {
+      const row = e.target.closest('[data-name]');
+      if (row) { openBookModal(row.dataset.name, row.dataset.price); return; }
+      if (isMobile) return;
+      const leaf = e.target.closest('.flip-leaf');
+      if (!leaf) return;
+      const k = +leaf.id.replace('leaf-', '');
+      if (k === currentSpread) flipNext();
+      else if (k === currentSpread - 1) flipPrev();
+    });
+
+    let rzT;
+    window.addEventListener('resize', () => {
+      clearTimeout(rzT);
+      rzT = setTimeout(() => {
+        const b = document.getElementById('book');
+        const key = b.clientWidth + 'x' + b.clientHeight + (mqMobile.matches ? 'm' : 'd');
+        if (key === lastSize) return;
+        const rightPage = isMobile ? currentSpread : currentSpread * 2;
+        currentSpread = mqMobile.matches ? rightPage : Math.floor(rightPage / 2);
+        buildFlipbook();
+      }, 250);
+    });
+
+    /* ---------- Booking modal ---------- */
+    function openBookModal(title, price) {
+      document.getElementById('modalServiceTitle').textContent = title;
+      document.getElementById('modalServicePrice').textContent = price;
+      document.getElementById('modalBookLink').href = `index.html#book`;
+      document.getElementById('quickBookModal').classList.remove('hidden');
+    }
+    function closeBookModal() {
+      document.getElementById('quickBookModal').classList.add('hidden');
+    }
+
+    /* ---------- Start ---------- */
+    function init() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('gender') === 'men') {
+        document.getElementById('btnMen').click();
+      } else {
+        buildFlipbook();
+      }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      ready.then(() => requestAnimationFrame(() => requestAnimationFrame(init)));
+    });
+
+  </script>
+<script src="aluma-dock.js" defer></script>
+</body>
+</html>
